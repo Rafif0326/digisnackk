@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Keranjang - DIGISNACK</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #fff5f5;
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #c40000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        nav a:hover,
+        nav a.active {
+            opacity: 0.8;
+        }
+
+        /* TITLE */
+        .judul {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 32px;
+            font-weight: 800;
+            color: #b60000;
+        }
+
+        /* CART BOX */
+        .cart-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .left {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .left img {
+            width: 95px;
+            height: 95px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .info h4 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 700;
+        }
+        .info p {
+            margin: 5px 0 0;
+            color: #666;
+        }
+
+        /* Quantity */
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .qty button {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: none;
+            font-size: 20px;
+            background: #c40000;
+            color: white;
+            cursor: pointer;
+        }
+
+        .qty span {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn-remove {
+            background: #ff3333;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Total */
+        .total-box {
+            text-align: right;
+            font-size: 22px;
+            font-weight: 800;
+            color: #b60000;
+            margin-top: 20px;
+        }
+
+        .btn-checkout {
+            display: block;
+            margin-left: auto;
+            margin-top: 20px;
+            background: #c40000;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-checkout:hover {
+            opacity: 0.85;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #c40000;
+            color: white;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 50px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div style="font-size:22px;">DIGISNACK</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="produk.html">Produk</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="cart.html" class="active">Keranjang</a>
+    </div>
+</nav>
+
+<h2 class="judul">Keranjang Belanja</h2>
+
+<!-- CART CONTAINER -->
+<div class="cart-container" id="cartList">
+    <!-- Diisi otomatis oleh script -->
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 DIGISNACK — Crispy, Pedas, Nagih!
+</footer>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderCart() {
+        const box = document.getElementById("cartList");
+        box.innerHTML = "";
+
+        if (cart.length === 0) {
+            box.innerHTML =
+                "<p style='text-align:center;margin:20px 0;font-size:18px;'>Keranjang kosong 😢</p>";
+            return;
+        }
+
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            total += item.price * item.qty;
+
+            box.innerHTML += `
+                <div class="cart-item">
+                    <div class="left">
+                        <img src="${item.img}">
+                        <div class="info">
+                            <h4>${item.name}</h4>
+                            <p>Rp ${item.price.toLocaleString("id-ID")}</p>
+                            <button class="btn-remove" onclick="removeItem(${index})">Hapus</button>
+                        </div>
+                    </div>
+
+                    <div style="text-align:right;">
+                        <div class="qty">
+                            <button onclick="minusQty(${index})">−</button>
+                            <span>${item.qty}</span>
+                            <button onclick="addQty(${index})">+</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        box.innerHTML += `
+            <div class="total-box">
+                Total: Rp ${total.toLocaleString("id-ID")}
+            </div>
+
+            <button class="btn-checkout" onclick="checkout()">Checkout</button>
+        `;
+    }
+
+    function addQty(i) {
+        cart[i].qty++;
+        save();
+    }
+
+    function minusQty(i) {
+        if (cart[i].qty > 1) cart[i].qty--;
+        else cart.splice(i, 1);
+        save();
+    }
+
+    function removeItem(i) {
+        cart.splice(i, 1);
+        save();
+    }
+
+    function save() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+    }
+
+    /* CHECKOUT FINAL – PINDAH HALAMAN */
+    function checkout() {
+        window.location.href = "checkout.html";
+    }
+
+    renderCart();
+</script>
+
+</body>
+</html>

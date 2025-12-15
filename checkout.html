@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - DIGISNACK</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #fff5f5;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #c40000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        nav a:hover,
+        nav a.active {
+            opacity: 0.8;
+        }
+
+        /* TITLE */
+        .judul {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 32px;
+            font-weight: 800;
+            color: #b60000;
+        }
+
+        /* CONTAINER */
+        .checkout-box {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #c40000;
+        }
+
+        /* ITEM LIST */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #b60000;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px;
+            border: 2px solid #ffb5b5;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+        textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        /* BUTTON */
+        .btn-wa {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            padding: 14px;
+            border: none;
+            margin-top: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .btn-wa:hover {
+            background: #1ebe5d;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #c40000;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div style="font-size:22px;">DIGISNACK</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="produk.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html" class="active">Checkout</a>
+    </div>
+</nav>
+
+<h2 class="judul">Checkout Pesanan</h2>
+
+<div class="checkout-box">
+
+    <!-- RINGKASAN PESANAN -->
+    <p class="section-title">Ringkasan Pesanan</p>
+    <div id="orderList"></div>
+
+    <p class="total" id="totalHarga">Total: Rp 0</p>
+
+    <br>
+
+    <!-- FORM PEMBELI -->
+    <p class="section-title">Data Pembeli</p>
+
+    <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama">
+    </div>
+
+    <div class="form-group">
+        <label>No. WhatsApp</label>
+        <input type="number" id="wa">
+    </div>
+
+    <div class="form-group">
+        <label>Alamat Lengkap</label>
+        <textarea id="alamat"></textarea>
+    </div>
+
+    <button class="btn-wa" onclick="kirimWA()">
+        Kirim Pesanan via WhatsApp
+    </button>
+
+</div>
+
+<footer>
+    © 2025 DIGISNACK — Crispy, Pedas, Nagih!
+</footer>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderOrder() {
+        const list = document.getElementById("orderList");
+        list.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach(item => {
+            total += item.price * item.qty;
+
+            list.innerHTML += `
+                <div class="item">
+                    <p>${item.name} (x${item.qty})</p>
+                    <p>Rp ${item.price.toLocaleString("id-ID")}</p>
+                </div>
+            `;
+        });
+
+        document.getElementById("totalHarga").innerText =
+            "Total: Rp " + total.toLocaleString("id-ID");
+    }
+
+    renderOrder();
+
+    function kirimWA() {
+        let nama = document.getElementById("nama").value;
+        let wa = document.getElementById("wa").value;
+        let alamat = document.getElementById("alamat").value;
+
+        if (nama === "" || wa === "" || alamat === "") {
+            alert("Semua data harus diisi!");
+            return;
+        }
+
+        let pesan = "*PESANAN DIGISNACK*\n\n";
+        cart.forEach(item => {
+            pesan += `• ${item.name} x${item.qty} = Rp ${item.price.toLocaleString("id-ID")}\n`;
+        });
+
+        pesan += `\nTotal: *Rp ${cart.reduce((t,i)=>t+i.price*i.qty,0).toLocaleString("id-ID")}*\n\n`;
+        pesan += `*Data Pembeli:*\nNama: ${nama}\nWA: ${wa}\nAlamat:\n${alamat}`;
+
+        let url = "https://wa.me/62895611987622?text=" + encodeURIComponent(pesan);
+
+        window.open(url, "_blank");
+
+        alert("Pesanan dikirim via WhatsApp!");
+    }
+</script>
+
+</body>
+</html>

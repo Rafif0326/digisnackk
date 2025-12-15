@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>DIGISNACK - Cemilan Pedas & Gurih No.1</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #fff5f5;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #c40000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            opacity: .8;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, #ffe1e1, #fff5f5);
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            font-weight: 800;
+            color: #c40000;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .hero .btn-produk {
+            background: #c40000;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .hero .btn-produk:hover {
+            background: #a60000;
+        }
+
+        /* FITUR */
+        .features {
+            max-width: 950px;
+            margin: 40px auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .feature-box {
+            margin-bottom: 40px;
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #222;
+        }
+
+        .feature-desc {
+            margin-top: 8px;
+            margin-left: 35px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #c40000;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div style="font-size:22px;">DIGISNACK</div>
+    <div>
+        <a href="index.html" class="active">Home</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="produk.html">Produk</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="cart.html">Keranjang</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Cemilan Pedas & Gurih No.1</h1>
+    <p>Keripik • Basreng • Makaroni — siap menggoyang lidah kamu!</p>
+    <button class="btn-produk" onclick="location.href='produk.html'">Lihat Produk</button>
+</section>
+
+<!-- FITUR SECTION -->
+<section class="features">
+    <div class="feature-box">
+        <div class="feature-title">🔥 Pedas Nagih</div>
+        <p class="feature-desc">Bumbu khas DIGISNACK bikin kamu ketagihan.</p>
+    </div>
+
+    <div class="feature-box">
+        <div class="feature-title">🍘 100% Higienis</div>
+        <p class="feature-desc">Diproses menggunakan bahan premium & fresh.</p>
+    </div>
+
+    <div class="feature-box">
+        <div class="feature-title">🚚 Cepat Sampai</div>
+        <p class="feature-desc">Packing aman & pengiriman super cepat ke seluruh Indonesia.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 DIGISNACK — Crispy, Pedas, Nagih!
+</footer>
+
+</body>
+</html>
