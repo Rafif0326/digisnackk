@@ -42,16 +42,21 @@ git clone https://github.com/Rafif0326/digisnackk.git
 
 2. Open `index.html` in your browser.
 
-## 📸 Screenshots
+## 📸 Home
 
-Add screenshots of:
+![Home](images/home.png)
 
-- Home Page
-- Product Page
-- Shopping Cart
-- Checkout
-- About
-- Contact
+## 🛍️ Product
+
+![Product](images/produk.png)
+
+## 🛒 Shopping Cart
+
+![Cart](images/cart.png)
+
+## 💳 Checkout
+
+![Checkout](images/checkout.png)
 
 ## 👨‍💻 Author
 
