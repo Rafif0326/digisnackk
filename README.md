@@ -1,4 +1,4 @@
-# 🍪 DigiSnack - Snack E-Commerce Website
+# DigiSnack - Snack E-Commerce Website
 
 DigiSnack is a responsive front-end e-commerce website for selling snacks. The project was built using HTML, CSS, and JavaScript as a portfolio project.
 
